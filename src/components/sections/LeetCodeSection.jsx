@@ -1,17 +1,25 @@
-import { Github, ArrowUpRight, Activity, FolderTree, FileCheck2 } from 'lucide-react';
+import {
+  Github,
+  ArrowUpRight,
+  CheckCircle2,
+  FolderTree,
+  FileCheck2,
+  Tags,
+  Code2,
+} from 'lucide-react';
 import Reveal from '../ui/Reveal';
-import { DISCUSSED_LEETCODE_PROBLEMS } from '../../data/portfolioData';
-
-const LEETCODE_REPO = 'https://github.com/vtharun88/leetcode-solutions';
-
-const METRICS = [
-  { label: 'Total Solved', value: '—', tone: 'total' },
-  { label: 'Easy', value: '—', tone: 'easy' },
-  { label: 'Medium', value: '—', tone: 'medium' },
-  { label: 'Hard', value: '—', tone: 'hard' },
-];
+import { LEETCODE_PROFILE } from '../../data/portfolioData';
 
 export default function LeetCodeSection() {
+  const { stats, topics, acceptedProblems } = LEETCODE_PROFILE;
+
+  const metrics = [
+    { label: 'Total Solved', value: stats.total, sub: `All in ${LEETCODE_PROFILE.primaryLanguage}`, tone: 'total' },
+    { label: 'Easy', value: stats.easy, sub: 'Verified Accepted', tone: 'easy' },
+    { label: 'Medium', value: stats.medium, sub: 'Verified Accepted', tone: 'medium' },
+    { label: 'Hard', value: stats.hard, sub: 'Verified Accepted', tone: 'hard' },
+  ];
+
   return (
     <section id="leetcode" className="section">
       <div className="container">
@@ -20,94 +28,130 @@ export default function LeetCodeSection() {
             <span className="section-kicker">05 // PROBLEM SOLVING</span>
             <h2 className="section-title">LeetCode Progress</h2>
             <p className="section-intro">
-              Dedicated tracker for algorithmic problem-solving and my structured solutions
-              repository.
+              Verified problem-solving progress from my LeetCode profile (
+              <code>{LEETCODE_PROFILE.username}</code>) linked to my GitHub account.
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={80}>
           <div className="leetcode-dashboard">
-            <div className="leetcode-banner" role="status">
-              <Activity size={18} className="banner-icon" aria-hidden="true" />
+            <div className="leetcode-banner leetcode-banner-verified" role="status">
+              <CheckCircle2 size={18} className="banner-icon" aria-hidden="true" />
               <div>
-                <strong>Live Statistics Not Connected Yet</strong>
+                <strong>
+                  Verified LeetCode Profile Connected — {LEETCODE_PROFILE.realName} (
+                  <code>{LEETCODE_PROFILE.username}</code>)
+                </strong>
                 <p>
-                  No live LeetCode profile API is connected, and{' '}
-                  <code>vtharun88/leetcode-solutions</code> is not currently accessible as a public
-                  repository on GitHub. Exact solved counts, acceptance rates, and submission status
-                  are intentionally omitted rather than fabricated.
+                  Solved counts, topic breakdown, and accepted submissions below are verified from
+                  your public LeetCode profile linked to <code>github.com/vtharun88</code>. Note:
+                  <code>vtharun88/leetcode-solutions</code> is not yet published as a public GitHub
+                  repository.
                 </p>
               </div>
             </div>
 
             <div className="leetcode-stats-grid">
-              {METRICS.map((m) => (
+              {metrics.map((m) => (
                 <div key={m.label} className={`stat-box stat-${m.tone}`}>
                   <span className="stat-label">{m.label}</span>
                   <span className="stat-value">{m.value}</span>
-                  <span className="stat-sub">Not connected</span>
+                  <span className="stat-sub">{m.sub}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="leetcode-topics-bar">
+              <div className="panel-title-row">
+                <Tags size={16} aria-hidden="true" />
+                <h3>Topics Covered</h3>
+              </div>
+              <div className="topic-chip-grid">
+                {topics.map((topic) => (
+                  <span key={topic.name} className="topic-chip">
+                    <span>{topic.name}</span>
+                    <span className="topic-count">{topic.count}</span>
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div className="leetcode-two-col">
               <div className="leetcode-panel">
                 <div className="panel-title-row">
-                  <FolderTree size={16} aria-hidden="true" />
-                  <h3>Repository Structure &amp; Requirements</h3>
+                  <FileCheck2 size={16} aria-hidden="true" />
+                  <h3>Verified Accepted Submissions</h3>
                 </div>
-                <ul className="panel-list">
-                  <li>8 required LeetCode problems organized into 4 topic-wise folders</li>
-                  <li>Accepted solution submissions with clean, readable implementations</li>
-                  <li>
-                    <code>README.md</code> with introduction, name, roll number (pending), and table
-                    of contents
-                  </li>
-                  <li>Individual problem explanations with approach &amp; algorithm notes</li>
-                  <li>Time and space complexity analysis per problem</li>
-                  <li>
-                    <code>PROGRESS.md</code> tracking date, problem, topic, difficulty, status, and
-                    time
-                  </li>
-                </ul>
+                <p className="panel-caption">
+                  Recent accepted solutions verified on LeetCode (all solved in{' '}
+                  {LEETCODE_PROFILE.primaryLanguage}):
+                </p>
+                <div className="discussed-list">
+                  {acceptedProblems.map((problem) => (
+                    <a
+                      key={problem.slug}
+                      href={`https://leetcode.com/problems/${problem.slug}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="discussed-item discussed-item-link"
+                    >
+                      <span className="discussed-name">{problem.title}</span>
+                      <span className="discussed-badge is-accepted">
+                        Accepted · {problem.lang}
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div className="leetcode-panel">
                 <div className="panel-title-row">
-                  <FileCheck2 size={16} aria-hidden="true" />
-                  <h3>Previously Discussed Practice Problems</h3>
+                  <FolderTree size={16} aria-hidden="true" />
+                  <h3>Solutions Repository Plan</h3>
                 </div>
                 <p className="panel-caption">
-                  Discussed in prior practice sessions—displayed below as unverified until confirmed
-                  in the repository:
+                  Target documentation structure for <code>vtharun88/leetcode-solutions</code>:
                 </p>
-                <div className="discussed-list">
-                  {DISCUSSED_LEETCODE_PROBLEMS.map((problem) => (
-                    <div key={problem} className="discussed-item">
-                      <span className="discussed-name">{problem}</span>
-                      <span className="discussed-badge">Unverified</span>
-                    </div>
-                  ))}
-                </div>
+                <ul className="panel-list">
+                  <li>8 required LeetCode problems organized into 4 topic-wise folders</li>
+                  <li>Accepted C implementations synced with explanations &amp; intuition</li>
+                  <li>
+                    <code>README.md</code> with introduction, name, roll number (pending), and table
+                    of contents
+                  </li>
+                  <li>Time and space complexity analysis for each problem</li>
+                  <li>
+                    <code>PROGRESS.md</code> tracking date, problem, topic, difficulty, status, and
+                    time
+                  </li>
+                  <li>Full GitHub commit history documenting incremental progress</li>
+                </ul>
               </div>
             </div>
 
             <div className="leetcode-footer">
               <a
-                href={LEETCODE_REPO}
+                href={LEETCODE_PROFILE.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-btn project-btn-primary"
               >
-                <Github size={16} aria-hidden="true" />
-                <span>vtharun88/leetcode-solutions</span>
+                <Code2 size={16} aria-hidden="true" />
+                <span>LeetCode Profile ({LEETCODE_PROFILE.username})</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <span className="leetcode-repo-note">
-                Link targets github.com/vtharun88/leetcode-solutions (currently private or pending
-                publish)
-              </span>
+
+              <a
+                href={LEETCODE_PROFILE.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-btn project-btn-ghost"
+              >
+                <Github size={16} aria-hidden="true" />
+                <span>vtharun88/leetcode-solutions (Pending Publish)</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </Reveal>

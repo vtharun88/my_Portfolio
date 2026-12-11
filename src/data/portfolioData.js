@@ -128,19 +128,21 @@ export const FEATURED_PROJECTS = [
   {
     number: '03',
     title: 'LeetCode Problem-Solving Journey',
-    subtitle: 'Structured DSA Repository',
+    subtitle: 'Structured DSA Practice & Solutions',
     category: 'Algorithms & DSA',
-    status: 'Repo Not Publicly Visible Yet',
-    statusTone: 'progress',
+    status: '34 Solved on LeetCode · Repo Sync Pending',
+    statusTone: 'verified',
     description:
-      'A structured collection of algorithmic and data-structure problems solved through LeetCode, with documented approaches, code implementations, complexity analysis, and learning progress.',
-    technologies: ['Data Structures', 'Algorithms', 'Markdown', 'Git'],
+      'A structured collection of algorithmic and data-structure problems solved through LeetCode in C, with documented approaches, complexity analysis, and ongoing repository organization.',
+    technologies: ['C', 'Data Structures', 'Algorithms', 'LeetCode'],
     githubUrl: 'https://github.com/vtharun88/leetcode-solutions',
-    githubLabel: 'Repository URL',
+    githubLabel: 'Solutions Repo (Pending)',
+    secondaryUrl: 'https://leetcode.com/u/j8g4sPM9KA/',
+    secondaryLabel: 'LeetCode Profile',
     details: [
-      'Assignment target: 8 required LeetCode problems across 4 topic-wise folders',
-      'Includes README.md (intro, name, roll number, TOC), explanations, complexity analysis & PROGRESS.md',
-      'Previously discussed practice problems (submission status unverified): Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters, Median of Two Sorted Arrays, Longest Palindromic Substring, Zigzag Conversion',
+      'Verified on LeetCode (j8g4sPM9KA): 34 solved in C (21 Easy, 12 Medium, 1 Hard)',
+      'Verified Accepted submissions include Two Sum, Add Two Numbers, Longest Substring Without Repeating Characters, Median of Two Sorted Arrays, Longest Palindromic Substring, and Zigzag Conversion',
+      'GitHub repo target (vtharun88/leetcode-solutions): 8 required problems across 4 topic folders, README (roll number pending), complexity analysis & PROGRESS.md',
     ],
   },
   {
@@ -378,14 +380,66 @@ int main(){
   ],
 };
 
-export const DISCUSSED_LEETCODE_PROBLEMS = [
-  'Two Sum',
-  'Add Two Numbers',
-  'Longest Substring Without Repeating Characters',
-  'Median of Two Sorted Arrays',
-  'Longest Palindromic Substring',
-  'Zigzag Conversion',
-];
+export const LEETCODE_PROFILE = {
+  username: 'j8g4sPM9KA',
+  realName: 'V. Tharun',
+  profileUrl: 'https://leetcode.com/u/j8g4sPM9KA/',
+  repoUrl: 'https://github.com/vtharun88/leetcode-solutions',
+  linkedGithub: 'https://github.com/vtharun88',
+  primaryLanguage: 'C',
+  stats: {
+    total: 34,
+    easy: 21,
+    medium: 12,
+    hard: 1,
+  },
+  topics: [
+    { name: 'Math', count: 17 },
+    { name: 'Array', count: 14 },
+    { name: 'Hash Table', count: 11 },
+    { name: 'String', count: 9 },
+    { name: 'Dynamic Programming', count: 5 },
+    { name: 'Binary Search', count: 4 },
+    { name: 'Recursion', count: 4 },
+    { name: 'Sorting', count: 3 },
+    { name: 'Matrix', count: 2 },
+    { name: 'Greedy', count: 2 },
+    { name: 'Divide and Conquer', count: 2 },
+    { name: 'Bit Manipulation', count: 2 },
+    { name: 'Sliding Window', count: 1 },
+    { name: 'Linked List', count: 1 },
+    { name: 'Queue', count: 1 },
+    { name: 'Two Pointers', count: 1 },
+  ],
+  acceptedProblems: [
+    { title: 'Two Sum', slug: 'two-sum', lang: 'C' },
+    { title: 'Add Two Numbers', slug: 'add-two-numbers', lang: 'C' },
+    {
+      title: 'Longest Substring Without Repeating Characters',
+      slug: 'longest-substring-without-repeating-characters',
+      lang: 'C',
+    },
+    {
+      title: 'Median of Two Sorted Arrays',
+      slug: 'median-of-two-sorted-arrays',
+      lang: 'C',
+    },
+    {
+      title: 'Longest Palindromic Substring',
+      slug: 'longest-palindromic-substring',
+      lang: 'C',
+    },
+    { title: 'Zigzag Conversion', slug: 'zigzag-conversion', lang: 'C' },
+    { title: 'Rotate Image', slug: 'rotate-image', lang: 'C' },
+    { title: 'Spiral Matrix', slug: 'spiral-matrix', lang: 'C' },
+    {
+      title: 'Capacity To Ship Packages Within D Days',
+      slug: 'capacity-to-ship-packages-within-d-days',
+      lang: 'C',
+    },
+    { title: 'Valid Anagram', slug: 'valid-anagram', lang: 'C' },
+  ],
+};
 
 export const CAREER_GOALS = [
   {

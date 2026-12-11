@@ -1680,6 +1680,53 @@ main,
   flex-shrink: 0;
 }
 
+.discussed-badge.is-accepted {
+  background: rgba(16, 185, 129, 0.12);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.discussed-item-link {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.discussed-item-link:hover {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.leetcode-topics-bar {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 20px;
+}
+
+.topic-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.topic-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-cyan);
+}
+
 .leetcode-footer {
   display: flex;
   flex-wrap: wrap;
